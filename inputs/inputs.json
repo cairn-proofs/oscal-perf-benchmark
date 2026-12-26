@@ -17,6 +17,8 @@
           "controls": 1196,
           "params": 1600,
           "parts": 12735,
+          "props": 20303,
+          "links": 8989,
           "resources": 202
         }
       },
@@ -43,7 +45,13 @@
       "model": "profile",
       "expected": {
         "controls": 149,
-        "controlIdsSha256": "acb2d2a5ebbb09c072b9c845595c829c5e07bd68a4386f63aba3f339772ab370"
+        "controlIdsSha256": "acb2d2a5ebbb09c072b9c845595c829c5e07bd68a4386f63aba3f339772ab370",
+        "controlContents": {
+          "params": 445,
+          "parts": 3058,
+          "props": 4424,
+          "links": 3401
+        }
       },
       "files": {
         "json": {
@@ -68,7 +76,13 @@
       "model": "profile",
       "expected": {
         "controls": 287,
-        "controlIdsSha256": "ea5ca7b4210b856c640780314df6a1328a95ac19a7993152267922836e74c4d8"
+        "controlIdsSha256": "ea5ca7b4210b856c640780314df6a1328a95ac19a7993152267922836e74c4d8",
+        "controlContents": {
+          "params": 643,
+          "parts": 4701,
+          "props": 6906,
+          "links": 4574
+        }
       },
       "files": {
         "json": {
@@ -93,7 +107,13 @@
       "model": "profile",
       "expected": {
         "controls": 370,
-        "controlIdsSha256": "4b7a5a43d7363f14886766836512e7bec8d5901082477dcae604edf0dc2c6131"
+        "controlIdsSha256": "4b7a5a43d7363f14886766836512e7bec8d5901082477dcae604edf0dc2c6131",
+        "controlContents": {
+          "params": 767,
+          "parts": 5594,
+          "props": 8333,
+          "links": 5026
+        }
       },
       "files": {
         "json": {
@@ -118,7 +138,13 @@
       "model": "profile",
       "expected": {
         "controls": 96,
-        "controlIdsSha256": "3edc8315e4b0a2a1e874ac1697681f7e8e3650c2348ea148daf04a80b03d2146"
+        "controlIdsSha256": "3edc8315e4b0a2a1e874ac1697681f7e8e3650c2348ea148daf04a80b03d2146",
+        "controlContents": {
+          "params": 259,
+          "parts": 2082,
+          "props": 2896,
+          "links": 2108
+        }
       },
       "files": {
         "json": {
@@ -144,8 +170,10 @@
       "derivedFrom": "catalog",
       "expected": {
         "outcome": "rejected",
-        "controlId": "ac-1",
-        "member": "class"
+        "faults": {
+          "member": "class",
+          "controlIds": ["ac-1"]
+        }
       },
       "files": {
         "json": {
@@ -183,8 +211,10 @@
       "derivedFrom": "catalog",
       "expected": {
         "outcome": "rejected",
-        "controlId": "sr-12",
-        "member": "class"
+        "faults": {
+          "member": "class",
+          "controlIds": ["sr-12"]
+        }
       },
       "files": {
         "json": {
@@ -212,6 +242,78 @@
             "offset": 7256957,
             "from": "S",
             "to": "5"
+          }
+        }
+      }
+    },
+    {
+      "id": "catalog-invalid-many",
+      "model": "catalog",
+      "derivedFrom": "catalog",
+      "expected": {
+        "outcome": "rejected",
+        "faults": {
+          "member": "class",
+          "controlIds": [
+            "ac-1", "ac-2", "ac-3", "ac-4", "ac-5", "ac-6", "ac-7", "ac-8", "ac-9", "ac-10", "ac-11",
+            "ac-12", "ac-13", "ac-14", "ac-15", "ac-16", "ac-17", "ac-18", "ac-19", "ac-20", "ac-21",
+            "ac-22", "ac-23", "ac-24", "ac-25", "at-1", "at-2", "at-3", "at-4", "at-5", "at-6", "au-1",
+            "au-2", "au-3", "au-4", "au-5", "au-6", "au-7", "au-8", "au-9", "au-10", "au-11", "au-12",
+            "au-13", "au-14", "au-15", "au-16", "ca-1", "ca-2", "ca-3", "ca-4", "ca-5", "ca-6", "ca-7",
+            "ca-8", "ca-9", "cm-1", "cm-2", "cm-3", "cm-4", "cm-5", "cm-6", "cm-7", "cm-8", "cm-9", "cm-10",
+            "cm-11", "cm-12", "cm-13", "cm-14", "cp-1", "cp-2", "cp-3", "cp-4", "cp-5", "cp-6", "cp-7",
+            "cp-8", "cp-9", "cp-10", "cp-11", "cp-12", "cp-13", "ia-1", "ia-2", "ia-3", "ia-4", "ia-5",
+            "ia-6", "ia-7", "ia-8", "ia-9", "ia-10", "ia-11", "ia-12", "ia-13", "ir-1", "ir-2", "ir-3",
+            "ir-4", "ir-5", "ir-6", "ir-7", "ir-8", "ir-9", "ir-10", "ma-1", "ma-2", "ma-3", "ma-4", "ma-5",
+            "ma-6", "ma-7", "mp-1", "mp-2", "mp-3", "mp-4", "mp-5", "mp-6", "mp-7", "mp-8", "pe-1", "pe-2",
+            "pe-3", "pe-4", "pe-5", "pe-6", "pe-7", "pe-8", "pe-9", "pe-10", "pe-11", "pe-12", "pe-13",
+            "pe-14", "pe-15", "pe-16", "pe-17", "pe-18", "pe-19", "pe-20", "pe-21", "pe-22", "pe-23",
+            "pl-1", "pl-2", "pl-3", "pl-4", "pl-5", "pl-6", "pl-7", "pl-8", "pl-9", "pl-10", "pl-11",
+            "pm-1", "pm-2", "pm-3", "pm-4", "pm-5", "pm-6", "pm-7", "pm-8", "pm-9", "pm-10", "pm-11",
+            "pm-12", "pm-13", "pm-14", "pm-15", "pm-16", "pm-17", "pm-18", "pm-19", "pm-20", "pm-21",
+            "pm-22", "pm-23", "pm-24", "pm-25", "pm-26", "pm-27", "pm-28", "pm-29", "pm-30", "pm-31",
+            "pm-32", "ps-1", "ps-2", "ps-3", "ps-4", "ps-5", "ps-6", "ps-7", "ps-8", "ps-9", "pt-1", "pt-2",
+            "pt-3", "pt-4", "pt-5", "pt-6", "pt-7", "pt-8", "ra-1", "ra-2", "ra-3", "ra-4", "ra-5", "ra-6",
+            "ra-7", "ra-8", "ra-9", "ra-10", "sa-1", "sa-2", "sa-3", "sa-4", "sa-5", "sa-6", "sa-7", "sa-8",
+            "sa-9", "sa-10", "sa-11", "sa-12", "sa-13", "sa-14", "sa-15", "sa-16", "sa-17", "sa-18",
+            "sa-19", "sa-20", "sa-21", "sa-22", "sa-23", "sa-24", "sc-1", "sc-2", "sc-3", "sc-4", "sc-5",
+            "sc-6", "sc-7", "sc-8", "sc-9", "sc-10", "sc-11", "sc-12", "sc-13", "sc-14", "sc-15", "sc-16",
+            "sc-17", "sc-18", "sc-19", "sc-20", "sc-21", "sc-22", "sc-23", "sc-24", "sc-25", "sc-26",
+            "sc-27", "sc-28", "sc-29", "sc-30", "sc-31", "sc-32", "sc-33", "sc-34", "sc-35", "sc-36",
+            "sc-37", "sc-38", "sc-39", "sc-40", "sc-41", "sc-42", "sc-43", "sc-44", "sc-45", "sc-46",
+            "sc-47", "sc-48", "sc-49", "sc-50", "sc-51", "si-1", "si-2", "si-3", "si-4", "si-5", "si-6",
+            "si-7", "si-8", "si-9", "si-10", "si-11", "si-12", "si-13", "si-14", "si-15", "si-16", "si-17",
+            "si-18", "si-19", "si-20", "si-21", "si-22", "si-23", "sr-1", "sr-2", "sr-3", "sr-4", "sr-5",
+            "sr-6", "sr-7", "sr-8", "sr-9", "sr-10", "sr-11", "sr-12"
+          ]
+        }
+      },
+      "files": {
+        "json": {
+          "bytes": 10448237,
+          "sha256": "b632ccd92aecee762048bef4a328fdbee136c421907b7609bebf31e2292e7461",
+          "replace": {
+            "from": "\"class\": \"SP800-53\"",
+            "to": "\"class\": \"5P800-53\"",
+            "count": 324
+          }
+        },
+        "xml": {
+          "bytes": 5766532,
+          "sha256": "ce1699fb617d14205c461545d8882e21d2968e5fd1d5b9a930542e00fdb3bfe6",
+          "replace": {
+            "from": "<control class=\"SP800-53\"",
+            "to": "<control class=\"5P800-53\"",
+            "count": 324
+          }
+        },
+        "yaml": {
+          "bytes": 7339945,
+          "sha256": "30ed1b86740c148ee5248d9202541840512fb882334385da0ce49c5de5ca8a8d",
+          "replace": {
+            "from": "class: SP800-53\n",
+            "to": "class: 5P800-53\n",
+            "count": 324
           }
         }
       }
