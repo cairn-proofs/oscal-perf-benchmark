@@ -1,0 +1,12 @@
+# Version updates for the pinned actions. Each action is pinned by commit with its version in a comment. Dependabot
+# updates both. The minor and patch updates share one weekly pull request. A major update gets its own.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

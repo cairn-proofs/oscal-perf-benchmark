@@ -1,0 +1,40 @@
+name: CI
+# Runs on each pull request update, on each push to main, and by hand.
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+# A newer push to the same pull request cancels its superseded run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install toolchain (mise)
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01  # v5.6.2
+        with:
+          version: 2026.12.12
+          cache: false
+      - name: Validate the specs
+        run: openspec validate --all --strict
+      - name: Test the input script with the oldest supported Python
+        run: |
+          python3 --version
+          python3 -m unittest discover tests
+      - name: Test the input script with the Python of the runner
+        run: |
+          /usr/bin/python3 --version
+          /usr/bin/python3 -m unittest discover tests
+      # Downloads the pinned files from usnistgov/oscal-content and compares each file with inputs/inputs.json.
+      - name: Check the inputs
+        run: python3 scripts/inputs.py

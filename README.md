@@ -49,6 +49,8 @@ bindings that the benchmark will measure, so these rules apply:
 2. No rule or input favors one tool. A change that helps one tool only is not accepted.
 3. A change that can move a result raises the benchmark version. Results of different versions do not compare.
 
+[CONTRIBUTING.md](CONTRIBUTING.md) tells how to report a problem or propose a change.
+
 ## Plan
 
 1. The cairn-proofs bindings run the draft first and fix what is unclear.
