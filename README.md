@@ -32,6 +32,31 @@ This is a performance benchmark. It is not a security configuration benchmark, s
 
 There is no shared harness yet. Two tools should run the draft first, to show what a harness needs.
 
+## Use the specs in your OpenSpec project
+
+This repository is an [OpenSpec store](https://github.com/Fission-AI/OpenSpec/blob/main/docs/stores-beta/user-guide.md).
+A project that uses OpenSpec can read the specs while it plans its runner. You do not need OpenSpec to run the benchmark.
+
+1. Clone the repository and register the clone. Each person does this once on each machine.
+
+   ```sh
+   git clone https://github.com/cairn-proofs/oscal-perf-benchmark.git ~/openspec/oscal-perf-benchmark
+   openspec store register ~/openspec/oscal-perf-benchmark
+   ```
+
+2. Add the store to `openspec/config.yaml` of your project:
+
+   ```yaml
+   references:
+     - id: oscal-perf-benchmark
+       remote: https://github.com/cairn-proofs/oscal-perf-benchmark.git
+   ```
+
+3. Run `openspec doctor` in your project. It reports a reference that it cannot find.
+
+A reference cannot name a version. Your project reads the commit that the clone has checked out, so update the clone
+with `git pull`, and record the commit that you implement.
+
 ## Principles
 
 1. **Neutral.** The benchmark depends on the NIST OSCAL release and the inputs only. It needs no other specification and
