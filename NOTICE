@@ -1,0 +1,8 @@
+oscal-perf-benchmark
+Copyright 2026 Always August, LLC
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The benchmark inputs are NIST OSCAL content from
+https://github.com/usnistgov/oscal-content. They are not in this repository.
+inputs/inputs.json names each file and its SHA-256, and scripts/inputs.py
+downloads them.

@@ -1,0 +1,220 @@
+{
+  "benchmarkVersion": "0.1.0",
+  "source": {
+    "repository": "https://github.com/usnistgov/oscal-content",
+    "tag": "v1.6.0",
+    "commit": "f0de6d8d8c059d374f15e0ae07508d82e370fc1d",
+    "oscalVersion": "1.2.3",
+    "baseUrl": "https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/"
+  },
+  "inputs": [
+    {
+      "id": "catalog",
+      "model": "catalog",
+      "expected": {
+        "counts": {
+          "groups": 20,
+          "controls": 1196,
+          "params": 1600,
+          "parts": 12735,
+          "resources": 202
+        }
+      },
+      "files": {
+        "json": {
+          "path": "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+          "bytes": 10448237,
+          "sha256": "64ca6b4161de51ab6af098a7d101d326f14c95e1abf721396cd8a049e8115eeb"
+        },
+        "xml": {
+          "path": "nist.gov/SP800-53/rev5/xml/NIST_SP-800-53_rev5_catalog.xml",
+          "bytes": 5766532,
+          "sha256": "4181b9b7d7266c147de311290be219e251fc8a82dc210d753f52255f7b288a6d"
+        },
+        "yaml": {
+          "path": "nist.gov/SP800-53/rev5/yaml/NIST_SP-800-53_rev5_catalog.yaml",
+          "bytes": 7339945,
+          "sha256": "cf93aa4bea5ad13c46c045c4a92c7dac605f99355ebc215567fcd5a78c6e90ac"
+        }
+      }
+    },
+    {
+      "id": "profile-low",
+      "model": "profile",
+      "expected": {
+        "controls": 149,
+        "controlIdsSha256": "acb2d2a5ebbb09c072b9c845595c829c5e07bd68a4386f63aba3f339772ab370"
+      },
+      "files": {
+        "json": {
+          "path": "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_LOW-baseline_profile.json",
+          "bytes": 7234,
+          "sha256": "cfd4f5d9a192eb42dc04b745d82f95a85926a2a85a45418034a380a42bda9424"
+        },
+        "xml": {
+          "path": "nist.gov/SP800-53/rev5/xml/NIST_SP-800-53_rev5_LOW-baseline_profile.xml",
+          "bytes": 8752,
+          "sha256": "b9ff2393d3dc060f0332f849334c4897c9a09fd8735abb3af442f5fc4df0880d"
+        },
+        "yaml": {
+          "path": "nist.gov/SP800-53/rev5/yaml/NIST_SP-800-53_rev5_LOW-baseline_profile.yaml",
+          "bytes": 5718,
+          "sha256": "824350c19dc21a5d78bc1544973af253c822b5b3b3405845c056c575d877352f"
+        }
+      }
+    },
+    {
+      "id": "profile-moderate",
+      "model": "profile",
+      "expected": {
+        "controls": 287,
+        "controlIdsSha256": "ea5ca7b4210b856c640780314df6a1328a95ac19a7993152267922836e74c4d8"
+      },
+      "files": {
+        "json": {
+          "path": "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_MODERATE-baseline_profile.json",
+          "bytes": 10498,
+          "sha256": "e3a0f11237cfaac24dfcf1586e07683f17423757fd84208deb33196b12e8f590"
+        },
+        "xml": {
+          "path": "nist.gov/SP800-53/rev5/xml/NIST_SP-800-53_rev5_MODERATE-baseline_profile.xml",
+          "bytes": 13534,
+          "sha256": "27020733d061a17ac8cdbd706da9d5ba926838a7024146a5bdc2021c0edfcc65"
+        },
+        "yaml": {
+          "path": "nist.gov/SP800-53/rev5/yaml/NIST_SP-800-53_rev5_MODERATE-baseline_profile.yaml",
+          "bytes": 8568,
+          "sha256": "5e86d0a0e3189a6ac0656a33a59f697392d8ba0ea8ca6ffd9dc223e54ef7d1d5"
+        }
+      }
+    },
+    {
+      "id": "profile-high",
+      "model": "profile",
+      "expected": {
+        "controls": 370,
+        "controlIdsSha256": "4b7a5a43d7363f14886766836512e7bec8d5901082477dcae604edf0dc2c6131"
+      },
+      "files": {
+        "json": {
+          "path": "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_HIGH-baseline_profile.json",
+          "bytes": 12492,
+          "sha256": "d2ef340986b9f1ee820ad866a0f964d9a9d1088b24080c74b795ddb0148b9f83"
+        },
+        "xml": {
+          "path": "nist.gov/SP800-53/rev5/xml/NIST_SP-800-53_rev5_HIGH-baseline_profile.xml",
+          "bytes": 16350,
+          "sha256": "125ac5c97c7b3cb027e79b8c687559924edf46a9f25187b0cbe2d658ce3dfa04"
+        },
+        "yaml": {
+          "path": "nist.gov/SP800-53/rev5/yaml/NIST_SP-800-53_rev5_HIGH-baseline_profile.yaml",
+          "bytes": 10313,
+          "sha256": "2db694646cf1fbeefd8a43b056266a868a32d82676a5de20698ef7312b1620e1"
+        }
+      }
+    },
+    {
+      "id": "profile-privacy",
+      "model": "profile",
+      "expected": {
+        "controls": 96,
+        "controlIdsSha256": "3edc8315e4b0a2a1e874ac1697681f7e8e3650c2348ea148daf04a80b03d2146"
+      },
+      "files": {
+        "json": {
+          "path": "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_PRIVACY-baseline_profile.json",
+          "bytes": 6064,
+          "sha256": "c0e3d54d9f474bc6c33338a8e524bc52ad070f94f9274db7ec48242242fecacc"
+        },
+        "xml": {
+          "path": "nist.gov/SP800-53/rev5/xml/NIST_SP-800-53_rev5_PRIVACY-baseline_profile.xml",
+          "bytes": 6999,
+          "sha256": "385eaadb56e286b188db7abbc030329f941f07f2f79fcae70cff276e04f4fadd"
+        },
+        "yaml": {
+          "path": "nist.gov/SP800-53/rev5/yaml/NIST_SP-800-53_rev5_PRIVACY-baseline_profile.yaml",
+          "bytes": 4707,
+          "sha256": "63b0a47be4624e8d4b96d9e731ca51b484812d3ba6ce77c234315f38b78db0b5"
+        }
+      }
+    },
+    {
+      "id": "catalog-invalid-early",
+      "model": "catalog",
+      "derivedFrom": "catalog",
+      "expected": {
+        "outcome": "rejected",
+        "controlId": "ac-1",
+        "member": "class"
+      },
+      "files": {
+        "json": {
+          "bytes": 10448237,
+          "sha256": "53d1ada66d815d52ca01576869b6f9e308691dd8778fd75b769c2d1cad70a39e",
+          "edit": {
+            "offset": 9505,
+            "from": "S",
+            "to": "5"
+          }
+        },
+        "xml": {
+          "bytes": 5766532,
+          "sha256": "7ba6230395fecbabc7865b1827ddb714102ac11103a2354b35edf6e8dd3d43bb",
+          "edit": {
+            "offset": 9223,
+            "from": "S",
+            "to": "5"
+          }
+        },
+        "yaml": {
+          "bytes": 7339945,
+          "sha256": "9757b1f14ed7478dd324b7970f47fc871dea3ede6711da4eb8ccf668fbe387e3",
+          "edit": {
+            "offset": 7563,
+            "from": "S",
+            "to": "5"
+          }
+        }
+      }
+    },
+    {
+      "id": "catalog-invalid-late",
+      "model": "catalog",
+      "derivedFrom": "catalog",
+      "expected": {
+        "outcome": "rejected",
+        "controlId": "sr-12",
+        "member": "class"
+      },
+      "files": {
+        "json": {
+          "bytes": 10448237,
+          "sha256": "03eac20193a07ee5c7ce1b14abcbd79eba2b2c6e395f23b828eabd9fdff77e5a",
+          "edit": {
+            "offset": 10341082,
+            "from": "S",
+            "to": "5"
+          }
+        },
+        "xml": {
+          "bytes": 5766532,
+          "sha256": "759494a1a0a06efb38aa57399fb6783a75f2105f14ebb3a6406d43c26b57e970",
+          "edit": {
+            "offset": 5676049,
+            "from": "S",
+            "to": "5"
+          }
+        },
+        "yaml": {
+          "bytes": 7339945,
+          "sha256": "8c6c1f22f51cc41e77d357e2937bc26a490f5362cf6531c4877bf5b92f3e2dd8",
+          "edit": {
+            "offset": 7256957,
+            "from": "S",
+            "to": "5"
+          }
+        }
+      }
+    }
+  ]
+}
