@@ -35,6 +35,15 @@ jobs:
         run: |
           /usr/bin/python3 --version
           /usr/bin/python3 -m unittest discover tests
-      # Downloads the pinned files from usnistgov/oscal-content and compares each file with inputs/inputs.json.
+      # Keeps the NIST files between runs, so most runs download nothing. After a change to the input list, an older
+      # entry is restored, and the script gets only the files that differ.
+      - name: Cache the inputs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: cache
+          key: inputs-${{ hashFiles('inputs/inputs.json') }}
+          restore-keys: inputs-
+      # Compares the SHA-256 of each file with inputs/inputs.json, also for a cached file. It downloads a file that is
+      # missing or differs from usnistgov/oscal-content.
       - name: Check the inputs
         run: python3 scripts/inputs.py
