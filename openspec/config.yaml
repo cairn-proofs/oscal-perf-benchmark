@@ -1,0 +1,44 @@
+presets:
+  - repo: https://github.com/cairn-proofs/openspec
+    sha: 77406c8b39dd3e39ecdd9730e5f72e184fa3a6f2cacbf3d35d5d1a027d35962c
+    use: [cairn-spec-driven]
+
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+rules:
+  specs:
+    - >-
+      Put a requirement in the capability of an operation only when the requirement would not apply
+      if that operation did not exist. If it would still apply, put it in a shared capability:
+      `measurement`, `inputs` or `results`. A new operation gets its own capability.
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

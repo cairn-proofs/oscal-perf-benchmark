@@ -11,10 +11,12 @@ This is a performance benchmark. It is not a security configuration benchmark, s
 
 | Path | What it holds |
 |---|---|
-| [BENCHMARK.md](BENCHMARK.md) | The benchmark: operations, timing rules and checks |
+| [openspec/specs/](openspec/specs/) | The specs: the normative text of the benchmark |
+| [BENCHMARK.md](BENCHMARK.md) | The guide: which spec to read, and the steps to implement the benchmark |
 | [inputs/inputs.json](inputs/inputs.json) | Each input: URL, size, SHA-256 and expected values |
 | [schema/result.schema.json](schema/result.schema.json) | JSON Schema of a result file |
 | [scripts/inputs.py](scripts/inputs.py) | Downloads the inputs, checks them and makes the invalid variants |
+| [tests/](tests/) | Tests of the script. Run them with `python3 -m unittest discover tests` |
 
 ## Run it
 
@@ -24,7 +26,8 @@ This is a performance benchmark. It is not a security configuration benchmark, s
    python3 scripts/inputs.py
    ```
 
-2. Write a program that runs the operations of [BENCHMARK.md](BENCHMARK.md) with your tool. It can support any subset.
+2. Write a program that runs the operations of the [specs](openspec/specs/) with your tool. It can support any subset.
+   [BENCHMARK.md](BENCHMARK.md) gives the steps.
 3. Write a result file that conforms to the [schema](schema/result.schema.json).
 
 There is no shared harness yet. Two tools should run the draft first, to show what a harness needs.

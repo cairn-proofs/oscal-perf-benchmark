@@ -5,8 +5,9 @@
 Usage: python3 scripts/inputs.py [--dir DIR]
 
 Each file of inputs/inputs.json goes to DIR (default: cache/). A file that is
-there with the right SHA-256 is kept. The script also checks the expected
-values of the JSON inputs. It fails on the first difference.
+there with the right SHA-256 is kept. Each run also compares the expected
+values, the edits and the faults of the list with the JSON files. The script
+fails on the first difference.
 """
 
 import argparse
@@ -48,25 +49,70 @@ def download(url):
         return response.read()
 
 
-def change_byte(data, edit):
-    offset = edit["offset"]
-    old, new = edit["from"].encode(), edit["to"].encode()
-    require(data[offset : offset + len(old)] == old, f"no {edit['from']!r} at byte {offset}")
-    return data[:offset] + new + data[offset + len(old) :]
+def edited(name, data, entry):
+    """Return data with the edit or the replacement rule of an invalid input."""
+    if "edit" in entry:
+        offset = entry["edit"]["offset"]
+        old, new = entry["edit"]["from"].encode(), entry["edit"]["to"].encode()
+        require(data[offset : offset + len(old)] == old, f"{name}: the old text is not at byte {offset}")
+        return data[:offset] + new + data[offset + len(old) :]
+    rule = entry["replace"]
+    old, new = rule["from"].encode(), rule["to"].encode()
+    found = data.count(old)
+    require(found == rule["count"], f"{name}: {found} replacements, expected {rule['count']}")
+    return data.replace(old, new)
 
 
-def count(catalog):
-    totals = {"groups": 0, "controls": 0, "params": 0, "parts": 0, "resources": 0}
+CONTENTS = ("params", "parts", "props", "links")
 
-    def walk(node):
-        for name in ("groups", "controls", "params", "parts"):
-            for child in node.get(name, []):
-                totals[name] += 1
-                walk(child)
 
-    walk(catalog)
-    totals["resources"] = len(catalog.get("back-matter", {}).get("resources", []))
+def count(node, names, skip=()):
+    """Count the items of each named array at every depth, outside the skipped members."""
+    totals = dict.fromkeys(names, 0)
+
+    def walk(value):
+        if isinstance(value, dict):
+            for name, member in value.items():
+                if name in skip:
+                    continue
+                if name in totals:
+                    totals[name] += len(member)
+                walk(member)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(node)
     return totals
+
+
+def controls(node):
+    """Give each control of a catalog, also the controls inside a control."""
+    for group in node.get("groups", []):
+        yield from controls(group)
+    for control in node.get("controls", []):
+        yield control
+        yield from controls(control)
+
+
+def contents(catalog, identifiers):
+    """Add the contents of the selected controls. An inner control counts only when it is selected."""
+    totals = dict.fromkeys(CONTENTS, 0)
+    for control in controls(catalog):
+        if control["id"] in identifiers:
+            for name, number in count(control, CONTENTS, skip=("controls",)).items():
+                totals[name] += number
+    return totals
+
+
+def changed(before, after):
+    """Give (control identifier, member) for each control member that differs."""
+    return [
+        (old["id"], name)
+        for old, new in zip(controls(before), controls(after))
+        for name in old
+        if name != "controls" and old[name] != new.get(name)
+    ]
 
 
 def control_ids(profile):
@@ -88,24 +134,38 @@ def main():
     content = {}
     for item in listing["inputs"]:
         for form, entry in item["files"].items():
+            name = f"{item['id']}.{form}"
             if "derivedFrom" in item:
-                base = content[item["derivedFrom"], form]
-                make = lambda base=base, entry=entry: change_byte(base, entry["edit"])
+                # The edit runs each time, so a wrong rule also fails when the file is there.
+                data = edited(name, content[item["derivedFrom"], form], entry)
+                make = lambda data=data: data
             else:
                 make = lambda entry=entry: download(listing["source"]["baseUrl"] + entry["path"])
-            name = f"{item['id']}.{form}"
             content[item["id"], form] = obtain(directory, name, entry, make)
 
-        expected = item["expected"]
+    catalogs = {}
+    for item in listing["inputs"]:
+        name, expected = item["id"], item["expected"]
+        document = json.loads(content[name, "json"])[item["model"]]
+        if item["model"] == "catalog":
+            catalogs[name] = document
         if "counts" in expected:
-            catalog = json.loads(content[item["id"], "json"])["catalog"]
-            require(count(catalog) == expected["counts"], f"{item['id']}: the counts differ")
+            require(count(document, expected["counts"]) == expected["counts"], f"{name}: the counts differ")
         if "controls" in expected:
             # Each profile selects by identifier only, so its list is the expected result.
-            found = control_ids(json.loads(content[item["id"], "json"])["profile"])
+            found = control_ids(document)
             text = "".join(identifier + "\n" for identifier in sorted(found))
-            require(len(found) == expected["controls"], f"{item['id']}: the number of controls differs")
-            require(sha256(text.encode()) == expected["controlIdsSha256"], f"{item['id']}: the identifiers differ")
+            require(len(found) == expected["controls"], f"{name}: the number of controls differs")
+            require(sha256(text.encode()) == expected["controlIdsSha256"], f"{name}: the identifiers differ")
+            totals = contents(catalogs["catalog"], found)
+            require(totals == expected["controlContents"], f"{name}: the contents of the controls differ")
+        if "faults" in expected:
+            faults = expected["faults"]
+            listed = [(identifier, faults["member"]) for identifier in faults["controlIds"]]
+            require(changed(catalogs[item["derivedFrom"]], document) == listed, f"{name}: the faults differ")
+            edits = item["files"]["json"].get("replace", {"count": 1})["count"]
+            require(len(listed) == edits, f"{name}: {edits} edits, but {len(listed)} faults")
+            require(expected["outcome"] == "rejected", f"{name}: the outcome of an invalid input is 'rejected'")
     print(f"{len(content)} inputs are correct in {directory}")
 
 

@@ -1,0 +1,22 @@
+# Identifier ledger for the main specs in openspec/specs/.
+# The preset that openspec/config.yaml links holds the rules. A reviewer checks them.
+# A prefix entry is permanent. `next` is the next free requirement number.
+# Update this file in the commit that syncs or archives a change into the main specs.
+
+# One entry for each capability in openspec/specs/: prefix -> { capability, next }.
+prefixes:
+  INPUT:
+    capability: inputs
+    next: 7
+  LOAD:
+    capability: load
+    next: 6
+  MEAS:
+    capability: measurement
+    next: 17
+  PROF:
+    capability: profile-resolution
+    next: 8
+  RSLT:
+    capability: results
+    next: 11
