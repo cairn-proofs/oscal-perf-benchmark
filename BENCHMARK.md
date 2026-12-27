@@ -1,4 +1,4 @@
-# Guide to the benchmark, draft 0.2
+# Guide to the benchmark, draft 0.3
 
 This guide helps you implement the benchmark. The specs in [`openspec/specs/`](openspec/specs/) are
 the normative text. When this guide and a spec disagree, the spec is correct.
@@ -34,7 +34,7 @@ To start, read `measurement` and the spec of one operation.
    [SRZ-003]. For `validate-schema`, read [VSCH-001], [VSCH-002] and [VSCH-004]. For
    `validate-constraints`, read [VCON-001], [VCON-002] and [VCON-004].
 4. Write the check of each outcome ([MEAS-002]). The checks are in [LOAD-002], [LOAD-004],
-   [LOAD-005], [PROF-004], [PROF-006], [SRZ-004], [VSCH-003] and [VCON-003]. The check of a
+   [LOAD-005], [PROF-004], [SRZ-004], [VSCH-003] and [VCON-003]. The check of a
    validation row uses each input of the operation. It runs after the first call ([MEAS-006]).
 5. Make sure that each call does the full work ([MEAS-004], [MEAS-015]).
 6. Use the default build and settings ([MEAS-012], [MEAS-016]).
@@ -43,12 +43,12 @@ To start, read `measurement` and the spec of one operation.
    A `serialize` row has no memory values ([SRZ-006]). For a validation row, the memory process
    does not make the calls of the check ([MEAS-013]).
 9. Declare what the tool checks and how it works: [RSLT-003] to [RSLT-005], [RSLT-007],
-   [RSLT-011] to [RSLT-013], [PROF-005], [SRZ-005], [SRZ-007], [SRZ-008], [VSCH-002] and
-   [VCON-002].
+   [RSLT-011] to [RSLT-013], [PROF-005], [PROF-008], [SRZ-005], [SRZ-007], [SRZ-008],
+   [VSCH-002] and [VCON-002].
 10. Write a file that conforms to [`schema/result.schema.json`](schema/result.schema.json):
     [RSLT-001], [RSLT-002], [RSLT-006] and [PROF-007]. In `benchmarkCommit`, give the commit that
     `git rev-parse HEAD` shows in your copy of this repository.
-11. Before you compare two tools, read [RSLT-008] to [RSLT-010] and [SRZ-009].
+11. Before you compare two tools, read [RSLT-008] to [RSLT-010], [SRZ-009] and [PROF-009].
 
 ## Not in this draft
 
@@ -86,8 +86,9 @@ These need a decision or an input first:
 [PROF-003]: openspec/specs/profile-resolution/spec.md#requirement-prof-003-the-timestamp-of-the-result-is-fixed-when-the-tool-permits-it
 [PROF-004]: openspec/specs/profile-resolution/spec.md#requirement-prof-004-the-check-of-a-resolution-compares-control-identifiers
 [PROF-005]: openspec/specs/profile-resolution/spec.md#requirement-prof-005-the-declared-checks-cover-the-catalog-and-the-result
-[PROF-006]: openspec/specs/profile-resolution/spec.md#requirement-prof-006-the-check-of-a-resolution-compares-the-content-of-the-controls
 [PROF-007]: openspec/specs/profile-resolution/spec.md#requirement-prof-007-a-resolution-row-gives-the-hash-of-the-profile
+[PROF-008]: openspec/specs/profile-resolution/spec.md#requirement-prof-008-a-resolution-row-gives-the-contents-of-its-controls
+[PROF-009]: openspec/specs/profile-resolution/spec.md#requirement-prof-009-rows-with-different-contents-do-not-compare
 [RSLT-001]: openspec/specs/results/spec.md#requirement-rslt-001-a-result-file-conforms-to-the-result-schema
 [RSLT-002]: openspec/specs/results/spec.md#requirement-rslt-002-each-row-states-its-outcome
 [RSLT-003]: openspec/specs/results/spec.md#requirement-rslt-003-each-row-declares-what-the-tool-checked

@@ -6,6 +6,7 @@ Usage: python3 -m unittest discover tests
 """
 
 import hashlib
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -151,6 +152,16 @@ class InputsTest(unittest.TestCase):
         self.prepare()
         self.item("many")["expected"]["faults"]["controlIds"].pop()
         self.check_failure("many", "the faults differ")
+
+    def test_count_leaves_out_what_is_outside_the_controls(self):  # PROF-008.03
+        spec = importlib.util.spec_from_file_location("inputs_script", SCRIPT)
+        script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(script)
+        prop = [{"name": "label", "value": "x"}]
+        control = {"id": "a-1", "props": prop}
+        catalog = {"metadata": {"props": prop}, "groups": [{"props": prop, "controls": [control]}]}
+        expected = {"params": 0, "parts": 0, "props": 1, "links": 0}
+        self.assertEqual(script.contents(catalog, {"a-1"}), expected)
 
 
 if __name__ == "__main__":
