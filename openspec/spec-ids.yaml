@@ -16,7 +16,7 @@ prefixes:
     next: 17
   PROF:
     capability: profile-resolution
-    next: 8
+    next: 10
   RSLT:
     capability: results
     next: 14
@@ -29,3 +29,11 @@ prefixes:
   VSCH:
     capability: validate-schema
     next: 5
+
+# Requirements that a sync removed. A retired identifier is never used again.
+retired:
+  PROF-006:
+    reason: >-
+      The content of the controls depends on a choice about correct OSCAL. The benchmark measures
+      speed and does not make that choice.
+    replaced_by: PROF-008
