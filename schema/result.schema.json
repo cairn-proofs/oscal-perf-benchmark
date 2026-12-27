@@ -1,11 +1,16 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "OSCAL performance benchmark result, draft 0.1",
+  "title": "OSCAL performance benchmark result, draft 0.2",
   "type": "object",
   "additionalProperties": false,
-  "required": ["benchmarkVersion", "generatedAt", "tool", "runtime", "host", "results"],
+  "required": ["benchmarkVersion", "benchmarkCommit", "generatedAt", "tool", "runtime", "host", "results"],
   "properties": {
-    "benchmarkVersion": { "const": "0.1.0" },
+    "benchmarkVersion": { "const": "0.2.0" },
+    "benchmarkCommit": {
+      "description": "The full hash of the commit of the benchmark repository that the run used.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
     "generatedAt": { "type": "string", "format": "date-time" },
     "tool": {
       "type": "object",
@@ -71,7 +76,7 @@
         },
         "checksNote": { "type": "string", "minLength": 1 },
         "lazy": { "type": "boolean" },
-        "threads": { "description": "The most threads that the operation uses.", "type": "integer", "minimum": 1 },
+        "threads": { "description": "The most threads that the operation uses, without the threads that do only the work of the runtime.", "type": "integer", "minimum": 1 },
         "errorMode": { "enum": ["first", "limit", "all"] },
         "errorsReported": { "type": "integer", "minimum": 1 },
         "firstCallMs": { "type": "number", "exclusiveMinimum": 0 },
