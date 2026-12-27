@@ -174,6 +174,11 @@ class ResultSchemaTest(unittest.TestCase):
             for number in (-1, 1.5):
                 self.check(self.resolution(controlContents={**CONTENTS, name: number}), False)
 
+    def test_contents_are_an_object(self):  # PROF-008
+        """controlContents is not valid as a value of another type."""
+        for value in (None, 0, "1", [1, 2, 3, 4]):
+            self.check(self.resolution(controlContents=value), False)
+
     def test_resolution_row_with_no_correct_answer_has_no_contents(self):  # PROF-008
         """A check-failed or unsupported row is valid only without controlContents."""
         for outcome in ("check-failed", "unsupported"):
@@ -185,6 +190,16 @@ class ResultSchemaTest(unittest.TestCase):
         """An ok row of another operation is not valid with controlContents."""
         for operation in ("load", *OPERATIONS):
             self.check(row(operation, controlContents=CONTENTS), False)
+
+
+class VersionTest(unittest.TestCase):
+    def test_only_version_0_3_0_conforms(self):
+        """The schema rejects a result file of an earlier version, and the input list has the same version."""
+        rule = SCHEMA["properties"]["benchmarkVersion"]
+        listing = json.loads((ROOT / "inputs" / "inputs.json").read_text(encoding="utf-8"))
+        self.assertTrue(valid("0.3.0", rule))
+        self.assertFalse(valid("0.2.0", rule))
+        self.assertEqual(listing["benchmarkVersion"], "0.3.0")
 
 
 class ValidationInputsTest(unittest.TestCase):
