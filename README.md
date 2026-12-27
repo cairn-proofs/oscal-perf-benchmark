@@ -77,12 +77,6 @@ bindings that the benchmark will measure, so these rules apply:
 
 [CONTRIBUTING.md](CONTRIBUTING.md) tells how to report a problem or propose a change.
 
-## Plan
-
-1. The cairn-proofs bindings run the draft first and fix what is unclear.
-2. At least one tool from outside cairn-proofs runs it before 1.0.
-3. Maintainers of other OSCAL tools, and NIST, are asked to review the draft before 1.0.
-
 ## License
 
 [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for the NIST content.
