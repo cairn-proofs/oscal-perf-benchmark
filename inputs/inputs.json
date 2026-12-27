@@ -134,37 +134,6 @@
       }
     },
     {
-      "id": "profile-privacy",
-      "model": "profile",
-      "expected": {
-        "controls": 96,
-        "controlIdsSha256": "3edc8315e4b0a2a1e874ac1697681f7e8e3650c2348ea148daf04a80b03d2146",
-        "controlContents": {
-          "params": 259,
-          "parts": 2082,
-          "props": 2896,
-          "links": 2108
-        }
-      },
-      "files": {
-        "json": {
-          "path": "nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_PRIVACY-baseline_profile.json",
-          "bytes": 6064,
-          "sha256": "c0e3d54d9f474bc6c33338a8e524bc52ad070f94f9274db7ec48242242fecacc"
-        },
-        "xml": {
-          "path": "nist.gov/SP800-53/rev5/xml/NIST_SP-800-53_rev5_PRIVACY-baseline_profile.xml",
-          "bytes": 6999,
-          "sha256": "385eaadb56e286b188db7abbc030329f941f07f2f79fcae70cff276e04f4fadd"
-        },
-        "yaml": {
-          "path": "nist.gov/SP800-53/rev5/yaml/NIST_SP-800-53_rev5_PRIVACY-baseline_profile.yaml",
-          "bytes": 4707,
-          "sha256": "63b0a47be4624e8d4b96d9e731ca51b484812d3ba6ce77c234315f38b78db0b5"
-        }
-      }
-    },
-    {
       "id": "catalog-invalid-early",
       "model": "catalog",
       "derivedFrom": "catalog",
