@@ -1,11 +1,11 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "OSCAL performance benchmark result, draft 0.2",
+  "title": "OSCAL performance benchmark result, draft 0.3",
   "type": "object",
   "additionalProperties": false,
   "required": ["benchmarkVersion", "benchmarkCommit", "generatedAt", "tool", "runtime", "host", "results"],
   "properties": {
-    "benchmarkVersion": { "const": "0.2.0" },
+    "benchmarkVersion": { "const": "0.3.0" },
     "benchmarkCommit": {
       "description": "The full hash of the commit of the benchmark repository that the run used.",
       "type": "string",
@@ -98,6 +98,18 @@
             "peakBytes": { "type": "integer", "minimum": 1 }
           }
         },
+        "controlContents": {
+          "description": "The numbers of items inside the controls of the resolved catalog of a resolve-profile row.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["params", "parts", "props", "links"],
+          "properties": {
+            "params": { "$ref": "#/definitions/count" },
+            "parts": { "$ref": "#/definitions/count" },
+            "props": { "$ref": "#/definitions/count" },
+            "links": { "$ref": "#/definitions/count" }
+          }
+        },
         "outputBytes": { "description": "The size of the output of a serialize row.", "type": "integer", "minimum": 1 },
         "outputForm": { "enum": ["compact", "indented", "block", "flow"] },
         "outputCounts": {
@@ -177,6 +189,11 @@
           "if": { "properties": { "format": { "const": "yaml" } } },
           "then": { "properties": { "outputForm": { "enum": ["block", "flow"] } } },
           "else": { "properties": { "outputForm": { "enum": ["compact", "indented"] } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "resolve-profile" }, "outcome": { "const": "ok" } } },
+          "then": { "required": ["controlContents"] },
+          "else": { "not": { "required": ["controlContents"] } }
         },
         {
           "if": { "properties": { "operation": { "const": "load-invalid" }, "outcome": { "const": "ok" } } },

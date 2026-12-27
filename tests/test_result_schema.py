@@ -1,6 +1,7 @@
 # Copyright 2026 Always August, LLC
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of the validation rows in schema/result.schema.json and of their inputs. They use no network.
+"""Tests of the validation and resolution rows in schema/result.schema.json and of the validation inputs.
+They use no network.
 
 Usage: python3 -m unittest discover tests
 """
@@ -70,6 +71,8 @@ INVALID = {
     "validate-schema": ("catalog-invalid-early", "catalog-invalid-late", "catalog-invalid-many"),
     "validate-constraints": ("catalog-invalid-constraint",),
 }
+# A controlContents value with four different numbers. The numbers match no input.
+CONTENTS = {"params": 1, "parts": 2, "props": 3, "links": 4}
 
 
 def row(operation, name="catalog", constraints=None, **members):
@@ -147,6 +150,41 @@ class ResultSchemaTest(unittest.TestCase):
     def test_load_row_is_still_valid(self):
         self.check(row("load", constraints="none"))
         self.check(row("load", constraints="full"))
+
+    def resolution(self, **members):
+        """Return an ok resolve-profile row. It has no controlContents until the caller gives one."""
+        return row("resolve-profile", "profile-low", constraints="none", **members)
+
+    def test_resolution_row_gives_the_contents(self):  # PROF-008, PROF-008.02
+        """An ok row is valid with the four numbers, and each number can be 0."""
+        self.check(self.resolution(controlContents=CONTENTS))
+        self.check(self.resolution(controlContents=dict.fromkeys(CONTENTS, 0)))
+
+    def test_resolution_row_needs_each_number(self):  # PROF-008
+        """An ok row is not valid without controlContents or without one of its members."""
+        self.check(self.resolution(), False)
+        for name in CONTENTS:
+            partial = {key: value for key, value in CONTENTS.items() if key != name}
+            self.check(self.resolution(controlContents=partial), False)
+
+    def test_contents_hold_only_the_four_counts(self):  # PROF-008
+        """controlContents permits no other member, and each number is an integer from 0."""
+        self.check(self.resolution(controlContents={**CONTENTS, "controls": 1}), False)
+        for name in CONTENTS:
+            for number in (-1, 1.5):
+                self.check(self.resolution(controlContents={**CONTENTS, name: number}), False)
+
+    def test_resolution_row_with_no_correct_answer_has_no_contents(self):  # PROF-008
+        """A check-failed or unsupported row is valid only without controlContents."""
+        for outcome in ("check-failed", "unsupported"):
+            item = {"operation": "resolve-profile", "input": "profile-low", "format": "json", "outcome": outcome}
+            self.check(item)
+            self.check({**item, "controlContents": CONTENTS}, False)
+
+    def test_only_a_resolution_row_has_contents(self):  # PROF-008
+        """An ok row of another operation is not valid with controlContents."""
+        for operation in ("load", *OPERATIONS):
+            self.check(row(operation, controlContents=CONTENTS), False)
 
 
 class ValidationInputsTest(unittest.TestCase):
