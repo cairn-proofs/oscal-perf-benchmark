@@ -1,4 +1,4 @@
-# Guide to the benchmark, draft 0.3
+# Guide to the benchmark, draft 0.4
 
 This guide helps you implement the benchmark. The specs in [`openspec/specs/`](openspec/specs/) are
 the normative text. When this guide and a spec disagree, the spec is correct.
@@ -37,7 +37,8 @@ To start, read `measurement` and the spec of one operation.
    [LOAD-005], [PROF-004], [SRZ-004], [VSCH-003] and [VCON-003]. The check of a
    validation row uses each input of the operation. It runs after the first call ([MEAS-006]).
 5. Make sure that each call does the full work ([MEAS-004], [MEAS-015]).
-6. Use the default build and settings ([MEAS-012], [MEAS-016]).
+6. Use the default build and settings ([MEAS-012], [MEAS-016] to
+   [MEAS-018]).
 7. Start one process for each row, and take the times: [MEAS-005] to [MEAS-011].
 8. Measure the memory in a separate process ([MEAS-013], [MEAS-014]).
    A `serialize` row has no memory values ([SRZ-006]). For a validation row, the memory process
@@ -81,6 +82,8 @@ These need a decision or an input first:
 [MEAS-014]: openspec/specs/measurement/spec.md#requirement-meas-014-the-complete-outcome-is-in-memory-when-the-runner-reads-the-peak
 [MEAS-015]: openspec/specs/measurement/spec.md#requirement-meas-015-each-call-does-the-full-work
 [MEAS-016]: openspec/specs/measurement/spec.md#requirement-meas-016-no-build-is-tuned-with-the-inputs
+[MEAS-017]: openspec/specs/measurement/spec.md#requirement-meas-017-a-runner-uses-the-dependencies-that-a-user-gets
+[MEAS-018]: openspec/specs/measurement/spec.md#requirement-meas-018-a-row-names-a-parser-that-depends-on-the-install
 [PROF-001]: openspec/specs/profile-resolution/spec.md#requirement-prof-001-a-resolution-starts-with-a-loaded-profile
 [PROF-002]: openspec/specs/profile-resolution/spec.md#requirement-prof-002-the-runner-gives-the-catalog-from-memory
 [PROF-003]: openspec/specs/profile-resolution/spec.md#requirement-prof-003-the-timestamp-of-the-result-is-fixed-when-the-tool-permits-it

@@ -3,7 +3,7 @@
 A common way to measure the speed and memory use of any [OSCAL](https://pages.nist.gov/OSCAL/) library or tool, in any
 language, so that results can be compared.
 
-Status: **draft 0.3**. The benchmark can change without notice until 1.0.
+Status: **draft 0.4**. The benchmark can change without notice until 1.0.
 
 This is a performance benchmark. It is not a security configuration benchmark, such as a CIS Benchmark.
 

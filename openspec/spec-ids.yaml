@@ -13,7 +13,7 @@ prefixes:
     next: 6
   MEAS:
     capability: measurement
-    next: 17
+    next: 19
   PROF:
     capability: profile-resolution
     next: 10

@@ -193,13 +193,13 @@ class ResultSchemaTest(unittest.TestCase):
 
 
 class VersionTest(unittest.TestCase):
-    def test_only_version_0_3_0_conforms(self):
+    def test_only_version_0_4_0_conforms(self):
         """The schema rejects a result file of an earlier version, and the input list has the same version."""
         rule = SCHEMA["properties"]["benchmarkVersion"]
         listing = json.loads((ROOT / "inputs" / "inputs.json").read_text(encoding="utf-8"))
-        self.assertTrue(valid("0.3.0", rule))
-        self.assertFalse(valid("0.2.0", rule))
-        self.assertEqual(listing["benchmarkVersion"], "0.3.0")
+        self.assertTrue(valid("0.4.0", rule))
+        self.assertFalse(valid("0.3.0", rule))
+        self.assertEqual(listing["benchmarkVersion"], "0.4.0")
 
 
 class ValidationInputsTest(unittest.TestCase):
