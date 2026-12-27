@@ -124,6 +124,11 @@ def control_ids(profile):
     }
 
 
+def identifiers_sha256(identifiers):
+    """Hash the identifiers, sorted by code point, each with a line feed after it."""
+    return sha256("".join(identifier + "\n" for identifier in sorted(identifiers)).encode())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dir", type=Path, default=ROOT / "cache")
@@ -149,14 +154,16 @@ def main():
         document = json.loads(content[name, "json"])[item["model"]]
         if item["model"] == "catalog":
             catalogs[name] = document
+            if "controlIdsSha256" in expected:
+                found = {control["id"] for control in controls(document)}
+                require(identifiers_sha256(found) == expected["controlIdsSha256"], f"{name}: the identifiers differ")
         if "counts" in expected:
             require(count(document, expected["counts"]) == expected["counts"], f"{name}: the counts differ")
         if "controls" in expected:
             # Each profile selects by identifier only, so its list is the expected result.
             found = control_ids(document)
-            text = "".join(identifier + "\n" for identifier in sorted(found))
             require(len(found) == expected["controls"], f"{name}: the number of controls differs")
-            require(sha256(text.encode()) == expected["controlIdsSha256"], f"{name}: the identifiers differ")
+            require(identifiers_sha256(found) == expected["controlIdsSha256"], f"{name}: the identifiers differ")
             totals = contents(catalogs["catalog"], found)
             require(totals == expected["controlContents"], f"{name}: the contents of the controls differ")
         if "faults" in expected:

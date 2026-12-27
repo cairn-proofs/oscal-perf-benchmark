@@ -5,9 +5,9 @@ the normative text. When this guide and a spec disagree, the spec is correct.
 
 ## Scope
 
-The draft has three operations: `load`, `load-invalid` and `resolve-profile`. Each operation is
-optional, and so is each format. The draft covers libraries that a program can call. It does not
-cover command-line tools yet.
+The draft has four operations: `load`, `load-invalid`, `resolve-profile` and `serialize`. Each
+operation is optional, and so is each format. The draft covers libraries that a program can call. It
+does not cover command-line tools yet.
 
 ## Specs, in reading order
 
@@ -17,6 +17,7 @@ cover command-line tools yet.
 | [`inputs`](openspec/specs/inputs/spec.md) | How the benchmark pins its documents and makes the invalid ones |
 | [`load`](openspec/specs/load/spec.md) | The operations `load` and `load-invalid` |
 | [`profile-resolution`](openspec/specs/profile-resolution/spec.md) | The operation `resolve-profile` |
+| [`serialize`](openspec/specs/serialize/spec.md) | The operation `serialize` |
 | [`results`](openspec/specs/results/spec.md) | What a result file states, and when two rows compare |
 
 To start, read `measurement` and the spec of one operation.
@@ -27,25 +28,27 @@ To start, read `measurement` and the spec of one operation.
    [`inputs/inputs.json`](inputs/inputs.json) ([INPUT-001] to [INPUT-006]).
 2. Learn what a row is and where the timed region starts ([MEAS-001], [MEAS-003]).
 3. Write the call that each operation times: [LOAD-001], [LOAD-003] and [PROF-001]. For
-   `resolve-profile`, also read [PROF-002] and [PROF-003].
+   `resolve-profile`, also read [PROF-002] and [PROF-003]. For `serialize`, read [SRZ-001] to
+   [SRZ-003].
 4. Write the check of each outcome ([MEAS-002]). The checks are in [LOAD-002], [LOAD-004],
-   [LOAD-005], [PROF-004] and [PROF-006].
+   [LOAD-005], [PROF-004], [PROF-006] and [SRZ-004].
 5. Make sure that each call does the full work ([MEAS-004], [MEAS-015]).
 6. Use the default build and settings ([MEAS-012], [MEAS-016]).
 7. Start one process for each row, and take the times: [MEAS-005] to [MEAS-011].
 8. Measure the memory in a separate process ([MEAS-013], [MEAS-014]).
+   A `serialize` row has no memory values ([SRZ-006]).
 9. Declare what the tool checks and how it works: [RSLT-003] to [RSLT-005], [RSLT-007],
-   [RSLT-011] to [RSLT-013] and [PROF-005].
+   [RSLT-011] to [RSLT-013], [PROF-005], [SRZ-005], [SRZ-007] and [SRZ-008].
 10. Write a file that conforms to [`schema/result.schema.json`](schema/result.schema.json):
     [RSLT-001], [RSLT-002], [RSLT-006] and [PROF-007]. In `benchmarkCommit`, give the commit that
     `git rev-parse HEAD` shows in your copy of this repository.
-11. Before you compare two tools, read [RSLT-008] to [RSLT-010].
+11. Before you compare two tools, read [RSLT-008] to [RSLT-010] and [SRZ-009].
 
 ## Not in this draft
 
 These need a decision or an input first:
 
-1. Serialization, and validation as an operation of its own.
+1. Validation as an operation of its own.
 2. Command-line tools, which need a row that includes the start of the process.
 3. Malformed documents, thousands of errors, constraint failures and a failed profile resolution.
 4. Large documents of other models. NIST publishes no large system security plan, so one must be
@@ -89,3 +92,12 @@ These need a decision or an input first:
 [RSLT-011]: openspec/specs/results/spec.md#requirement-rslt-011-a-full-check-covers-each-entry-that-can-fail
 [RSLT-012]: openspec/specs/results/spec.md#requirement-rslt-012-a-row-with-an-error-declares-the-checks-that-ran
 [RSLT-013]: openspec/specs/results/spec.md#requirement-rslt-013-one-manifest-release-defines-the-constraints
+[SRZ-001]: openspec/specs/serialize/spec.md#requirement-srz-001-a-serialization-starts-with-an-object-model-and-ends-with-bytes
+[SRZ-002]: openspec/specs/serialize/spec.md#requirement-srz-002-each-call-writes-the-output-from-the-object-model
+[SRZ-003]: openspec/specs/serialize/spec.md#requirement-srz-003-the-runner-asks-for-one-form-for-each-format
+[SRZ-004]: openspec/specs/serialize/spec.md#requirement-srz-004-the-check-of-a-serialization-needs-output
+[SRZ-005]: openspec/specs/serialize/spec.md#requirement-srz-005-a-serialization-row-describes-its-output
+[SRZ-006]: openspec/specs/serialize/spec.md#requirement-srz-006-a-serialization-row-reports-no-memory
+[SRZ-007]: openspec/specs/serialize/spec.md#requirement-srz-007-the-parser-of-the-description-is-not-part-of-the-tool
+[SRZ-008]: openspec/specs/serialize/spec.md#requirement-srz-008-a-serialization-row-declares-what-the-call-checks
+[SRZ-009]: openspec/specs/serialize/spec.md#requirement-srz-009-rows-with-different-output-forms-do-not-compare

@@ -70,9 +70,11 @@ timed region.
 
 ### Requirement: MEAS-015 Each call does the full work
 
-A call MUST NOT use a result that an earlier call made from an OSCAL document. When a tool keeps
-such results, the runner MUST prevent the reuse. When the runner cannot prevent it, the runner
-reports the row as unsupported. A tool can keep state that does not depend on the documents.
+A call MUST NOT use a result that an earlier call made from an OSCAL document. It can use the object
+that the operation starts with, but nothing that an earlier call of the operation stored from a
+document, in that object or elsewhere. When a tool keeps such results, the runner MUST prevent the
+reuse. When the runner cannot prevent it, the runner reports the row as unsupported. A tool can keep
+state that does not depend on the documents.
 
 #### Scenario: MEAS-015.01 Tool that keeps loaded documents
 
@@ -89,6 +91,11 @@ reports the row as unsupported. A tool can keep state that does not depend on th
 - **WHEN** a tool compiles its schema in the first call and keeps the validator
 - **THEN** later calls can use the validator
 
+#### Scenario: MEAS-015.04 Tool that keeps its output
+
+- **WHEN** a tool keeps the output of the first serialization of an object model
+- **THEN** the runner prevents the reuse, so that each call builds the output
+
 ### Requirement: MEAS-005 Each in-process row runs in a fresh process
 
 An in-process operation is an operation that the runner calls inside its own process. A runner MUST
@@ -103,9 +110,9 @@ MUST NOT hold a loaded OSCAL document that the operation does not need.
 ### Requirement: MEAS-006 The first call of an in-process operation is reported separately
 
 A runner SHALL report the time of the first call of an in-process operation in the process. This
-time MUST NOT be a sample. Before the first call, the process MUST NOT call the tool, except to load
-a document that the operation starts with. When the tool needs a call that prepares it, the time of
-the first call MUST include that call.
+time MUST NOT be a sample. Before the first call, the process MUST NOT call the tool, except to make
+and prepare the object that the operation starts with. When the tool needs a call that prepares it,
+the time of the first call MUST include that call.
 
 #### Scenario: MEAS-006.01 Slow first call
 
@@ -118,6 +125,11 @@ the first call MUST include that call.
 - **WHEN** a caller must compile a schema with one function before it loads a document with another
   function
 - **THEN** the time of the first call includes both functions
+
+#### Scenario: MEAS-006.03 Object model that the runner visits
+
+- **WHEN** an operation starts with an object model that the runner visits before the first call
+- **THEN** the row conforms to the benchmark
 
 ### Requirement: MEAS-007 A runner warms up an in-process operation
 
@@ -188,8 +200,10 @@ A runner MUST measure time with a clock that a change of the system time does no
 ### Requirement: MEAS-012 A runner uses the defaults that a user gets
 
 A runner MUST use the build of the tool that a user gets by default. The settings of the tool, the
-compiler and the runtime MUST be the defaults. There is one exception: the runner can set an option
-that only lets it start a garbage collection.
+compiler and the runtime MUST be the defaults. There are two exceptions. The runner can set:
+
+1. An option that only lets it start a garbage collection.
+2. An option that the spec of an operation requires.
 
 #### Scenario: MEAS-012.01 Debug build
 
@@ -212,6 +226,12 @@ that only lets it start a garbage collection.
 - **WHEN** a runner starts Node.js with `--expose-gc`
 - **THEN** the row conforms to the benchmark
 
+#### Scenario: MEAS-012.05 Option that an operation requires
+
+- **WHEN** the spec of an operation requires compact output, and a runner sets the option that gives
+  it
+- **THEN** the row conforms to the benchmark
+
 ### Requirement: MEAS-016 No build is tuned with the inputs
 
 A build of the tool or of the runner MUST NOT use a profile that comes from a run on the inputs of
@@ -225,7 +245,8 @@ the benchmark.
 
 ### Requirement: MEAS-013 Memory comes from a process of its own
 
-A runner SHALL measure the memory of an in-process operation in a new process that makes one call.
+A runner SHALL measure the memory of an in-process operation in a new process that makes one call,
+unless the spec of the operation states that its rows report no memory.
 It SHALL report two values in bytes:
 
 1. The resident memory of the process when the inputs are in memory, before the call.
@@ -235,6 +256,11 @@ It SHALL report two values in bytes:
 
 - **WHEN** a runner measures the memory of a load
 - **THEN** the process makes no warm-up call and takes no sample
+
+#### Scenario: MEAS-013.02 Operation with no memory values
+
+- **WHEN** the spec of an operation states that its rows report no memory
+- **THEN** the runner starts no memory process for those rows
 
 ### Requirement: MEAS-014 The complete outcome is in memory when the runner reads the peak
 

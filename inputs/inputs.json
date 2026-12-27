@@ -20,7 +20,8 @@
           "props": 20303,
           "links": 8989,
           "resources": 202
-        }
+        },
+        "controlIdsSha256": "020acb7eea517a5fc2312adecad20b189fbbeeae3f46c228c609f058d8335abb"
       },
       "files": {
         "json": {
