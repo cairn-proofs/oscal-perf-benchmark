@@ -48,10 +48,10 @@ set `2026-01-01T00:00:00Z`.
 
 ### Requirement: PROF-004 The check of a resolution compares control identifiers
 
-The operation SHALL use the inputs `profile-low`, `profile-moderate`, `profile-high` and
-`profile-privacy`. The check compares the resolved catalog with the input list. It passes when the
-number of controls and the SHA-256 of their identifiers are equal. The hashed text is the unique
-identifiers, sorted by code point, each with a line feed after it, in UTF-8.
+The operation SHALL use the inputs `profile-low`, `profile-moderate` and `profile-high`. The check
+compares the resolved catalog with the input list. It passes when the number of controls and the
+SHA-256 of their identifiers are equal. The hashed text is the unique identifiers, sorted by code
+point, each with a line feed after it, in UTF-8.
 
 #### Scenario: PROF-004.01 Other order of controls
 
