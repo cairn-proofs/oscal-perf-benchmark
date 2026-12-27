@@ -1,5 +1,5 @@
 {
-  "benchmarkVersion": "0.3.0",
+  "benchmarkVersion": "0.4.0",
   "source": {
     "repository": "https://github.com/usnistgov/oscal-content",
     "tag": "v1.6.0",
