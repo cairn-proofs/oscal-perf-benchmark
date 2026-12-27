@@ -3,7 +3,7 @@
 A common way to measure the speed and memory use of any [OSCAL](https://pages.nist.gov/OSCAL/) library or tool, in any
 language, so that results can be compared.
 
-Status: **draft 0.1**. The benchmark can change without notice until 1.0. There are no results yet.
+Status: **draft 0.2**. The benchmark can change without notice until 1.0.
 
 This is a performance benchmark. It is not a security configuration benchmark, such as a CIS Benchmark.
 
@@ -59,8 +59,9 @@ with `git pull`, and record the commit that you implement.
 
 ## Principles
 
-1. **Neutral.** The benchmark depends on the NIST OSCAL release and the inputs only. It needs no other specification and
-   no particular library.
+1. **Neutral.** The benchmark depends on the NIST OSCAL release, the inputs and one release of
+   [oscal-bindings-specs](https://github.com/cairn-proofs/oscal-bindings-specs), which cairn-proofs publishes, for its
+   constraint manifest and the rules that evaluate it. It needs no particular library.
 2. **Correct first.** A time counts only when the output passes a check.
 3. **Same work.** Results compare only when the tools did the same work on the same machine.
 4. **No score.** There is no overall score, ranking or pass mark.

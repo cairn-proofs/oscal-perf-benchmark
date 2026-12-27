@@ -1,4 +1,4 @@
-# Guide to the benchmark, draft 0.1
+# Guide to the benchmark, draft 0.2
 
 This guide helps you implement the benchmark. The specs in [`openspec/specs/`](openspec/specs/) are
 the normative text. When this guide and a spec disagree, the spec is correct.
@@ -34,10 +34,11 @@ To start, read `measurement` and the spec of one operation.
 6. Use the default build and settings ([MEAS-012], [MEAS-016]).
 7. Start one process for each row, and take the times: [MEAS-005] to [MEAS-011].
 8. Measure the memory in a separate process ([MEAS-013], [MEAS-014]).
-9. Declare what the tool checks and how it works: [RSLT-003] to [RSLT-005], [RSLT-007] and
-   [PROF-005].
+9. Declare what the tool checks and how it works: [RSLT-003] to [RSLT-005], [RSLT-007],
+   [RSLT-011] to [RSLT-013] and [PROF-005].
 10. Write a file that conforms to [`schema/result.schema.json`](schema/result.schema.json):
-    [RSLT-001], [RSLT-002], [RSLT-006] and [PROF-007].
+    [RSLT-001], [RSLT-002], [RSLT-006] and [PROF-007]. In `benchmarkCommit`, give the commit that
+    `git rev-parse HEAD` shows in your copy of this repository.
 11. Before you compare two tools, read [RSLT-008] to [RSLT-010].
 
 ## Not in this draft
@@ -50,7 +51,7 @@ These need a decision or an input first:
 4. Large documents of other models. NIST publishes no large system security plan, so one must be
    generated.
 5. One shape at several sizes, to show how the cost grows.
-6. A named set of constraints, so that partial checks are easier to compare.
+6. A rule that names the missing checks of a partial row, so that they are easier to compare.
 
 [INPUT-001]: openspec/specs/inputs/spec.md#requirement-input-001-one-list-names-every-input
 [INPUT-006]: openspec/specs/inputs/spec.md#requirement-input-006-the-benchmark-ships-a-program-that-prepares-the-inputs
@@ -85,3 +86,6 @@ These need a decision or an input first:
 [RSLT-007]: openspec/specs/results/spec.md#requirement-rslt-007-a-row-that-ends-with-an-error-declares-its-error-mode
 [RSLT-008]: openspec/specs/results/spec.md#requirement-rslt-008-two-rows-compare-only-when-the-work-and-the-host-are-equal
 [RSLT-010]: openspec/specs/results/spec.md#requirement-rslt-010-a-report-has-no-combined-score
+[RSLT-011]: openspec/specs/results/spec.md#requirement-rslt-011-a-full-check-covers-each-entry-that-can-fail
+[RSLT-012]: openspec/specs/results/spec.md#requirement-rslt-012-a-row-with-an-error-declares-the-checks-that-ran
+[RSLT-013]: openspec/specs/results/spec.md#requirement-rslt-013-one-manifest-release-defines-the-constraints
