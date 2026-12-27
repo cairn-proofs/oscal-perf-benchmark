@@ -212,8 +212,8 @@ compiler and the runtime MUST be the defaults. There are two exceptions. The run
 
 #### Scenario: MEAS-012.02 Check that is on by default
 
-- **WHEN** a tool checks constraints by default, and a runner sets an option that disables this
-  check
+- **WHEN** a tool checks constraints by default, the spec of the operation does not require an
+  option that disables this check, and a runner sets that option
 - **THEN** the row does not conform to the benchmark
 
 #### Scenario: MEAS-012.03 Larger heap
@@ -247,6 +247,7 @@ the benchmark.
 
 A runner SHALL measure the memory of an in-process operation in a new process that makes one call,
 unless the spec of the operation states that its rows report no memory.
+The process MUST NOT hold an OSCAL document that the call does not read.
 It SHALL report two values in bytes:
 
 1. The resident memory of the process when the inputs are in memory, before the call.
@@ -264,9 +265,10 @@ It SHALL report two values in bytes:
 
 ### Requirement: MEAS-014 The complete outcome is in memory when the runner reads the peak
 
-The outcome of a call is the object model or the error. When a runner measures memory, the process
-MUST keep the outcome until the runner reads the peak. When [MEAS-004] applies to the operation, the
-process MUST visit every value of the object model before the runner reads the peak.
+The outcome of a call is the object model, the error or the answer of a validation. When a runner
+measures memory, the process MUST keep the outcome until the runner reads the peak. When [MEAS-004]
+applies to the operation, the process MUST visit every value of the object model before the runner
+reads the peak.
 
 #### Scenario: MEAS-014.01 Error that holds a copy of the document
 

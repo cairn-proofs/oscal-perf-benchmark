@@ -55,7 +55,7 @@
       "additionalProperties": false,
       "required": ["operation", "input", "format", "outcome"],
       "properties": {
-        "operation": { "enum": ["load", "load-invalid", "resolve-profile", "serialize"] },
+        "operation": { "enum": ["load", "load-invalid", "resolve-profile", "serialize", "validate-schema", "validate-constraints"] },
         "input": {
           "description": "The id of the input in inputs/inputs.json. For resolve-profile, the id of the profile.",
           "type": "string"
@@ -181,6 +181,24 @@
         {
           "if": { "properties": { "operation": { "const": "load-invalid" }, "outcome": { "const": "ok" } } },
           "then": { "required": ["errorMode"] }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": { "enum": ["validate-schema", "validate-constraints"] },
+              "input": { "not": { "const": "catalog" } },
+              "outcome": { "const": "ok" }
+            }
+          },
+          "then": { "required": ["errorMode"] }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "validate-schema" }, "outcome": { "const": "ok" } } },
+          "then": { "properties": { "checks": { "properties": { "constraints": { "const": "none" } } } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "validate-constraints" }, "outcome": { "const": "ok" } } },
+          "then": { "properties": { "checks": { "properties": { "constraints": { "enum": ["partial", "full"] } } } } }
         },
         {
           "if": {

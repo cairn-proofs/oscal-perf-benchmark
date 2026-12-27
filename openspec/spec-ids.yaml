@@ -23,3 +23,9 @@ prefixes:
   SRZ:
     capability: serialize
     next: 10
+  VCON:
+    capability: validate-constraints
+    next: 5
+  VSCH:
+    capability: validate-schema
+    next: 5

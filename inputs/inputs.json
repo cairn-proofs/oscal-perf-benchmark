@@ -287,6 +287,35 @@
           }
         }
       }
+    },
+    {
+      "id": "catalog-invalid-constraint",
+      "model": "catalog",
+      "derivedFrom": "catalog",
+      "expected": {
+        "outcome": "rejected",
+        "faults": {
+          "member": "links",
+          "controlIds": ["ac-1"]
+        }
+      },
+      "files": {
+        "json": {
+          "bytes": 10448237,
+          "sha256": "05e95ae9a0a7005c727f467ffda4abc4edf508ce8ecaf4b20f4819e1f6df40a2",
+          "edit": { "offset": 16118, "from": "2", "to": "3" }
+        },
+        "xml": {
+          "bytes": 5766532,
+          "sha256": "7a84268d28d1c6f131fb150aac5e5540bcd41874a750f49bfeeafa8fab595d26",
+          "edit": { "offset": 12747, "from": "2", "to": "3" }
+        },
+        "yaml": {
+          "bytes": 7339945,
+          "sha256": "d2575d2728896703941acdb33750661a44f04b775a38bb072a3ec49eabb85d55",
+          "edit": { "offset": 11679, "from": "2", "to": "3" }
+        }
+      }
     }
   ]
 }

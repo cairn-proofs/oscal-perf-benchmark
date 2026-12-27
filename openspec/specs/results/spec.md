@@ -146,12 +146,13 @@ is the median of its samples.
 
 ### Requirement: RSLT-007 A row that ends with an error declares its error mode
 
-A row with the outcome `ok` whose operation ends with an error SHALL declare `errorMode`:
+A row with the outcome `ok` whose operation ends with an error, or with the answer that the document
+is not valid, SHALL declare `errorMode`:
 
-1. `first`: the tool stops at the first error of every document.
+1. `first`: in every document, the kind of check that found the error stops at its first error.
 2. `limit`: a limit on the number of errors stopped the tool before the end of the document.
 3. `all`: each check that `checks` declares ran on the whole document, except for a part that makes
-   the value `partial`, and the tool collected the errors.
+   the value `partial`, and no kind of check stopped at an error.
 
 #### Scenario: RSLT-007.01 One fault
 
@@ -173,10 +174,22 @@ A row with the outcome `ok` whose operation ends with an error SHALL declare `er
 - **WHEN** a tool collects all errors of its schema check and does not start the constraint checks
 - **THEN** `errorMode` is `all`, and `constraints` is `none`
 
+#### Scenario: RSLT-007.05 Answer without an error list
+
+- **WHEN** a function gives only the answer that the document is not valid, and it stops at the
+  first error of every document
+- **THEN** `errorMode` is `first`
+
+#### Scenario: RSLT-007.06 Answer after every check
+
+- **WHEN** a function gives only the answer that the document is not valid, and it runs every check
+  on the whole document
+- **THEN** `errorMode` is `all`
+
 ### Requirement: RSLT-012 A row with an error declares the checks that ran
 
-In a row whose operation ends with an error, `checks` SHALL state what ran on the document of the
-row:
+When an operation ends with an error, or with the answer that the document is not valid, `checks`
+SHALL state what ran on that document:
 
 1. A kind of check that did not start, because the tool found errors first, is `none`.
 2. With the error mode `all`, a kind that skipped a part of the document is `partial`, and
