@@ -20,3 +20,6 @@ prefixes:
   RSLT:
     capability: results
     next: 14
+  SRZ:
+    capability: serialize
+    next: 10

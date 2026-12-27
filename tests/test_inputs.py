@@ -62,7 +62,10 @@ class InputsTest(unittest.TestCase):
                 {
                     "id": "catalog",
                     "model": "catalog",
-                    "expected": {"counts": {"groups": 1, "controls": 3, "parts": 1, "props": 3, "links": 1}},
+                    "expected": {
+                        "counts": {"groups": 1, "controls": 3, "parts": 1, "props": 3, "links": 1},
+                        "controlIdsSha256": hashlib.sha256(b"a-1\na-1.1\na-2\n").hexdigest(),
+                    },
                     "files": {"json": entry(catalog, path="catalog.json")},
                 },
                 {
@@ -123,6 +126,11 @@ class InputsTest(unittest.TestCase):
         self.prepare()
         self.item("catalog")["expected"]["counts"]["controls"] = 4
         self.check_failure("catalog", "the counts differ")
+
+    def test_wrong_identifiers_of_a_catalog(self):  # INPUT-006.02
+        self.prepare()
+        self.item("catalog")["expected"]["controlIdsSha256"] = "0" * 64
+        self.check_failure("catalog", "the identifiers differ")
 
     def test_wrong_contents_of_a_profile(self):  # INPUT-006.02
         self.prepare()

@@ -49,12 +49,13 @@
   },
   "definitions": {
     "level": { "enum": ["none", "partial", "full"] },
+    "count": { "type": "integer", "minimum": 0 },
     "result": {
       "type": "object",
       "additionalProperties": false,
       "required": ["operation", "input", "format", "outcome"],
       "properties": {
-        "operation": { "enum": ["load", "load-invalid", "resolve-profile"] },
+        "operation": { "enum": ["load", "load-invalid", "resolve-profile", "serialize"] },
         "input": {
           "description": "The id of the input in inputs/inputs.json. For resolve-profile, the id of the profile.",
           "type": "string"
@@ -96,13 +97,30 @@
             "beforeBytes": { "type": "integer", "minimum": 1 },
             "peakBytes": { "type": "integer", "minimum": 1 }
           }
-        }
+        },
+        "outputBytes": { "description": "The size of the output of a serialize row.", "type": "integer", "minimum": 1 },
+        "outputForm": { "enum": ["compact", "indented", "block", "flow"] },
+        "outputCounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["groups", "controls", "params", "parts", "props", "links", "resources"],
+          "properties": {
+            "groups": { "$ref": "#/definitions/count" },
+            "controls": { "$ref": "#/definitions/count" },
+            "params": { "$ref": "#/definitions/count" },
+            "parts": { "$ref": "#/definitions/count" },
+            "props": { "$ref": "#/definitions/count" },
+            "links": { "$ref": "#/definitions/count" },
+            "resources": { "$ref": "#/definitions/count" }
+          }
+        },
+        "outputControlIdsSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
       },
       "allOf": [
         {
           "if": { "properties": { "outcome": { "const": "ok" } } },
           "then": {
-            "required": ["inputSha256", "checks", "lazy", "threads", "firstCallMs", "batchSize", "samplesMs", "medianMs", "memory"]
+            "required": ["inputSha256", "checks", "lazy", "threads", "firstCallMs", "batchSize", "samplesMs", "medianMs"]
           },
           "else": {
             "not": {
@@ -114,6 +132,51 @@
               ]
             }
           }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "serialize" } } },
+          "then": {
+            "not": { "required": ["memory"] },
+            "properties": { "checks": { "properties": { "duplicateKeys": { "const": "not-applicable" } } } }
+          }
+        },
+        {
+          "if": { "not": { "properties": { "operation": { "const": "serialize" } } }, "properties": { "outcome": { "const": "ok" } } },
+          "then": { "required": ["memory"] }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "serialize" }, "outcome": { "const": "ok" } } },
+          "then": {
+            "required": ["outputBytes"],
+            "oneOf": [
+              { "required": ["outputForm", "outputCounts", "outputControlIdsSha256"] },
+              {
+                "required": ["outcomeNote"],
+                "not": {
+                  "anyOf": [
+                    { "required": ["outputForm"] },
+                    { "required": ["outputCounts"] },
+                    { "required": ["outputControlIdsSha256"] }
+                  ]
+                }
+              }
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                { "required": ["outputBytes"] },
+                { "required": ["outputForm"] },
+                { "required": ["outputCounts"] },
+                { "required": ["outputControlIdsSha256"] }
+              ]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "format": { "const": "yaml" } } },
+          "then": { "properties": { "outputForm": { "enum": ["block", "flow"] } } },
+          "else": { "properties": { "outputForm": { "enum": ["compact", "indented"] } } }
         },
         {
           "if": { "properties": { "operation": { "const": "load-invalid" }, "outcome": { "const": "ok" } } },
