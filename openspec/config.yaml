@@ -4,6 +4,8 @@ presets:
     use: [cairn-spec-driven]
 
 schema: spec-driven
+# The cairn-proofs "Openspec change" issue field. openspec-issue-link reads it.
+x-github-issue-field: 51495396
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
